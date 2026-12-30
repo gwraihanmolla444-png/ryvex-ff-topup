@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYVEX FF TOPUP</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b0b0b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+  background: #171717;
+  border-bottom: 2px solid #ffc400;
+}
+
+header h1 {
+  color: #ffc400;
+  margin: 0;
+  font-size: 27px;
+}
+
+header p {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.container {
+  max-width: 480px;
+  margin: auto;
+  padding: 18px;
+}
+
+.card {
+  background: #191919;
+  padding: 20px;
+  margin-bottom: 18px;
+  border: 1px solid #333;
+  border-radius: 13px;
+}
+
+h2 {
+  color: #ffc400;
+  font-size: 19px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  background: #101010;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 8px;
+}
+
+.packages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.package {
+  background: #252525;
+  padding: 17px 8px;
+  border: 1px solid #444;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.package.active {
+  border: 2px solid #ffc400;
+  background: #3a3012;
+}
+
+.package strong {
+  display: block;
+  color: #ffc400;
+  margin-top: 8px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #ffc400;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.info {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #888;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>RYVEX FF TOPUP</h1>
+  <p>PREMIUM DIAMOND STORE</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>PLAYER DETAILS</h2>
+    <input id="uid" type="text"
+    placeholder="Enter Free Fire Player UID">
+  </div>
+
+  <div class="card">
+    <h2>SELECT DIAMONDS</h2>
+
+    <div class="packages">
+
+      <div class="package"
+      onclick="choose(this,'100 Diamonds')">
+        💎 100 Diamonds
+        <strong>DEMO</strong>
+      </div>
+
+      <div class="package"
+      onclick="choose(this,'310 Diamonds')">
+        💎 310 Diamonds
+        <strong>DEMO</strong>
+      </div>
+
+      <div class="package"
+      onclick="choose(this,'520 Diamonds')">
+        💎 520 Diamonds
+        <strong>DEMO</strong>
+      </div>
+
+      <div class="package"
+      onclick="choose(this,'1060 Diamonds')">
+        💎 1060 Diamonds
+        <strong>DEMO</strong>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ORDER SUMMARY</h2>
+
+    <p id="selected">No package selected</p>
+
+    <button onclick="placeOrder()">
+      CONTINUE
+    </button>
+
+    <p id="message" class="info"></p>
+  </div>
+
+  <div class="card">
+    <h2>IMPORTANT</h2>
+    <p class="info">
+      This is a demo website.
+      Real payment and diamond delivery
+      are not available yet.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  RYVEX FF TOPUP © 2026
+  <br>Premium Gaming Store
+</footer>
+
+<script>
+
+let selected = "";
+
+function choose(element, name) {
+
+  document.querySelectorAll(".package")
+  .forEach(item => {
+    item.classList.remove("active");
+  });
+
+  element.classList.add("active");
+
+  selected = name;
+
+  document.getElementById("selected")
+  .innerText = "Selected: " + name;
+
+}
+
+function placeOrder() {
+
+  let uid = document.getElementById("uid")
+  .value.trim();
+
+  let message = document.getElementById("message");
+
+  if (!/^[0-9]{6,15}$/.test(uid)) {
+    message.innerText = "Enter a valid Player UID.";
+    return;
+  }
+
+  if (!selected) {
+    message.innerText = "Select a Diamond Package.";
+    return;
+  }
+
+  message.innerText =
+  "Demo order created. Real payment is not connected.";
+
+}
+
+</script>
+
+</body>
+</html>
